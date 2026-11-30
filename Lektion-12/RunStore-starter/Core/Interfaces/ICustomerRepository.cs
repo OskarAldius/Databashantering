@@ -6,4 +6,5 @@ public interface ICustomerRepository
 {
     Task<Customer?> FindByIdAsync(int id);
     Task<IReadOnlyList<Customer>> ListAllAsync();
+    Task<IReadOnlyList<Customer>> FindByNameAsync(string searchValue);
 }

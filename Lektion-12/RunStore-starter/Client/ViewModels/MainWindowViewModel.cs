@@ -28,4 +28,6 @@ public partial class MainWindowViewModel : ViewModelBase
     private void GoToProducts() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.Products);
     [RelayCommand]
     private void GoToCustomers() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.Customers);
+    [RelayCommand]
+    private void GoToCustomerInfo() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.CustomerInfo);
 }
