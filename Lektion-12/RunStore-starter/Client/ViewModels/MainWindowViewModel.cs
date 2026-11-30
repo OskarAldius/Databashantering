@@ -1,4 +1,5 @@
-﻿using Client.Factories;
+﻿using System.Threading.Tasks;
+using Client.Factories;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -29,5 +30,11 @@ public partial class MainWindowViewModel : ViewModelBase
     [RelayCommand]
     private void GoToCustomers() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.Customers);
     [RelayCommand]
-    private void GoToCustomerInfo() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.CustomerInfo);
+    private async Task GoToCustomerInfo(int customerId)
+    {
+        var vm = (CustomerInfoViewModel)_pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.CustomerInfo);
+
+        await vm.LoadAsync(customerId);
+        CurrentView = vm;
+    }
 }

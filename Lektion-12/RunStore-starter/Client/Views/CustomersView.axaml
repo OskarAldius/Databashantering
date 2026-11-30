@@ -43,11 +43,10 @@
             <Label Grid.Column="0" Content="{Binding Id}" />
             <Label Grid.Column="1" Content="{Binding FirstName}" />
             <Label Grid.Column="2" Content="{Binding LastName}" />
-            <Button Grid.Column="3" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToCustomerInfoCommand}">
-              <Label Content="{Binding Email}" />
-
-
-
+            <Button Grid.Column="3" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToCustomerInfoCommand}"
+              CommandParameter="{Binding Id}">
+              <Label Content="{Binding Email}"/>
+              
             </Button>
             <Label Grid.Column="4" Content="{Binding Phone}" />
             <Label Grid.Column="5" Content="{Binding Address}" />
