@@ -47,5 +47,11 @@
               
 
             </Grid>
+              <Button Classes="form" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToCustomersCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe08a;" />
+              <Label Content="Tillbaka" />
+            </StackPanel>
+          </Button>
       </StackPanel>
 </UserControl>
