@@ -38,8 +38,9 @@ public partial class CustomerInfoViewModel : ViewModelBase
         PageTitle = "Kund information";
     }
 
-    public CustomerInfoViewModel(ICustomerRepository repo) : this()
+    public CustomerInfoViewModel(ICustomerRepository repo)
     {
+        PageTitle = "Kund information";
         _repo = repo;
     }
 
