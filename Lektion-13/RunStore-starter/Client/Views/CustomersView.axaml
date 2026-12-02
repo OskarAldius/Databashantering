@@ -12,9 +12,20 @@
 
   <StackPanel>
     <TextBlock Classes="pageTitle" Text="{Binding PageTitle}"/>
+    <TextBox Text="{Binding SearchValue}"
+             PlaceholderText="Sök efter produknamn"
+             HorizontalAlignment="Left"
+             Width="600"
+             Padding="10"
+             FontSize="20"
+             FontWeight="SemiBold">
+      <TextBox.KeyBindings>
+        <KeyBinding Command="{Binding SearchCommand}" Gesture="Enter" />
+      </TextBox.KeyBindings>
+    </TextBox>
 
     <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
-      <Grid ColumnDefinitions="100,150,150,300,150,300,200,*">
+      <Grid ColumnDefinitions="100,150,150,300,150,300,100,*">
         <Label Grid.Column="0" Content="Kundnr" />
         <Label Grid.Column="1" Content="Förnamn"/>
         <Label Grid.Column="2" Content="Efternamn" />
@@ -28,11 +39,15 @@
     <ItemsControl ItemsSource="{Binding Customers}" Margin="0 10 0 0">
       <ItemsControl.ItemTemplate>
         <DataTemplate>
-          <Grid ColumnDefinitions="100,150,150,300,150,300,200,*">
+          <Grid ColumnDefinitions="100,150,150,300,150,300,100,*">
             <Label Grid.Column="0" Content="{Binding Id}" />
             <Label Grid.Column="1" Content="{Binding FirstName}" />
             <Label Grid.Column="2" Content="{Binding LastName}" />
-            <Label Grid.Column="3" Content="{Binding Email}" />
+            <Button Grid.Column="3" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToCustomerInfoCommand}"
+              CommandParameter="{Binding Id}">
+              <Label Content="{Binding Email}"/>
+              
+            </Button>
             <Label Grid.Column="4" Content="{Binding Phone}" />
             <Label Grid.Column="5" Content="{Binding Address}" />
             <Label Grid.Column="6" Content="{Binding PostalCode}" />

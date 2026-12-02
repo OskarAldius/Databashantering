@@ -1,6 +1,6 @@
 namespace Client.DTOs;
 
-public class ProductListDto
+public class ProductsListDto
 {
     public int Id { get; set; }
     public required string ItemNumber { get; set; }

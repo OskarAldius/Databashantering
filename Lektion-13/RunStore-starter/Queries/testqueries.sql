@@ -10,6 +10,7 @@ VALUES
     ('Nils','Westerberg','nils@mail.com');
 
 SELECT * FROM customers;
+SELECT * FROM products;
 
 INSERT INTO addresstypes(addresstype)
 VALUES('Billing'),('Delivery'),('Office')

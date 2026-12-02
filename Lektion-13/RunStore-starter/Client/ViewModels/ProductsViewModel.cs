@@ -5,8 +5,8 @@ using Core.Entities;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Core.Interfaces;
-using System.Linq;
 using Client.DTOs;
+using System.Linq;
 
 namespace Client.ViewModels;
 
@@ -23,7 +23,7 @@ public partial class ProductsViewModel : ViewModelBase
     public partial string SearchValue { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial ObservableCollection<ProductListDto> Products { get; set; } = [];
+    public partial ObservableCollection<ProductsListDto> Products { get; set; } = [];
 
     public ProductsViewModel()
     {
@@ -104,32 +104,34 @@ public partial class ProductsViewModel : ViewModelBase
                 if (string.IsNullOrWhiteSpace(SearchValue))
                 {
                     var entities = await _productRepo.ListAllAsync();
-                    var products = entities.Select(c => new ProductListDto
+
+                    var products = entities.Select(c => new ProductsListDto
                     {
                         Id = c.Id,
+                        ItemNumber = c.ItemNumber,
                         Name = c.Name,
                         Price = c.Price,
-                        ItemNumber = c.ItemNumber,
                         Supplier = c.Supplier.Name
                     });
-                    Products = new ObservableCollection<ProductListDto>(products);
+                    Products = new ObservableCollection<ProductsListDto>(products);
+
                 }
                 else
                 {
-                    Console.WriteLine("Söker efter: " + SearchValue);
+                    System.Console.WriteLine("Söker efter:" + SearchValue);
                     var entities = await _productRepo.FindByNameAsync(SearchValue);
-
-                    var products = entities.Select(c => new ProductListDto
+                    var products = entities.Select(c => new ProductsListDto
                     {
                         Id = c.Id,
+                        ItemNumber = c.ItemNumber,
                         Name = c.Name,
                         Price = c.Price,
-                        ItemNumber = c.ItemNumber,
                         Supplier = c.Supplier.Name
                     });
+                    Products = new ObservableCollection<ProductsListDto>(products);
 
-                    Products = new ObservableCollection<ProductListDto>(products);
                 }
+
 
             }
         }
