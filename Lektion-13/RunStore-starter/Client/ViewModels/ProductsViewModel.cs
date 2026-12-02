@@ -7,12 +7,15 @@ using CommunityToolkit.Mvvm.Input;
 using Core.Interfaces;
 using Client.DTOs;
 using System.Linq;
+using Core.Specifications;
+using System.Buffers;
+using Client.Extensions;
 
 namespace Client.ViewModels;
 
 public partial class ProductsViewModel : ViewModelBase
 {
-    private readonly IProductRepository? _productRepo;
+    private readonly IGenericRepository<Product>? _productRepo;
     private readonly MainWindowViewModel? _mainWindowViewModel;
     private string _productId = string.Empty;
 
@@ -30,7 +33,7 @@ public partial class ProductsViewModel : ViewModelBase
         PageTitle = "Våra produkter";
     }
 
-    public ProductsViewModel(IProductRepository repo, MainWindowViewModel mainWindowViewModel)
+    public ProductsViewModel(IGenericRepository<Product> repo, MainWindowViewModel mainWindowViewModel)
     {
         _mainWindowViewModel = mainWindowViewModel;
         _productRepo = repo;
@@ -101,38 +104,12 @@ public partial class ProductsViewModel : ViewModelBase
             _mainWindowViewModel!.IsBusy = true;
             if (_productRepo is not null)
             {
-                if (string.IsNullOrWhiteSpace(SearchValue))
-                {
-                    var entities = await _productRepo.ListAllAsync();
-
-                    var products = entities.Select(c => new ProductsListDto
-                    {
-                        Id = c.Id,
-                        ItemNumber = c.ItemNumber,
-                        Name = c.Name,
-                        Price = c.Price,
-                        Supplier = c.Supplier.Name
-                    });
-                    Products = new ObservableCollection<ProductsListDto>(products);
-
-                }
-                else
-                {
-                    System.Console.WriteLine("Söker efter:" + SearchValue);
-                    var entities = await _productRepo.FindByNameAsync(SearchValue);
-                    var products = entities.Select(c => new ProductsListDto
-                    {
-                        Id = c.Id,
-                        ItemNumber = c.ItemNumber,
-                        Name = c.Name,
-                        Price = c.Price,
-                        Supplier = c.Supplier.Name
-                    });
-                    Products = new ObservableCollection<ProductsListDto>(products);
-
-                }
-
-
+                // var spec = new ProductSpecification(SearchValue, null);
+                // var entities = await _productRepo.ListAsync(spec);
+                // var products = entities.Select(p => p.MapTo()).ToList();
+                // Products = new ObservableCollection<ProductsListDto>(products);
+                var entities = await _productRepo.ListAsync(new ProductSpecification(SearchValue, null));
+                Products = new ObservableCollection<ProductsListDto>([.. entities.Select(p => p.MapTo())]);
             }
         }
         catch (Exception ex)

@@ -11,7 +11,7 @@ namespace Client.ViewModels;
 
 public partial class CustomerInfoViewModel : ViewModelBase
 {
-    private readonly ICustomerRepository? _repo;
+    private readonly IGenericRepository<Customer>? _repo;
     [ObservableProperty]
     public partial int Id { get; set; }
     [ObservableProperty]
@@ -38,7 +38,7 @@ public partial class CustomerInfoViewModel : ViewModelBase
         PageTitle = "Kund information";
     }
 
-    public CustomerInfoViewModel(ICustomerRepository repo)
+    public CustomerInfoViewModel(IGenericRepository<Customer> repo)
     {
         PageTitle = "Kund information";
         _repo = repo;
