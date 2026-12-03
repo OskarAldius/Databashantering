@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Client.Views.CustomerInfoView"
+             x:DataType = "vm:CustomerInfoViewModel">
+
+
+  <Design.DataContext>
+  <vm:CustomerInfoViewModel></vm:CustomerInfoViewModel>
+  </Design.DataContext>
+
+
+      <StackPanel>
+            <TextBlock Classes="pageTitle" Text="{Binding PageTitle}"/>
+            <Grid RowSpacing="10"
+                       ColumnSpacing="10" 
+                       ColumnDefinitions="200,*"
+                       RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                       ShowGridLines="False"
+                        >
+
+                       <Label Classes="form" Grid.Column="0" Grid.Row="0" HorizontalAlignment="Left" Content="Kund id" />
+                       <Label Classes="form" Grid.Column="0" Grid.Row="1" HorizontalAlignment="Left" Content="Namn" />
+                       <Label Classes="form" Grid.Column="0" Grid.Row="2" HorizontalAlignment="Left" Content="Efternamn" />
+                       <Label Classes="form" Grid.Column="0" Grid.Row="3" HorizontalAlignment="Left" Content="Email" />
+                       <Label Classes="form" Grid.Column="0" Grid.Row="4" HorizontalAlignment="Left" Content="Telefon" />
+                       <Label Classes="form" Grid.Column="0" Grid.Row="5" HorizontalAlignment="Left" Content="Adress" />
+                       <Label Classes="form" Grid.Column="0" Grid.Row="6" HorizontalAlignment="Left" Content="Postnr" />
+                       <Label Classes="form" Grid.Column="0" Grid.Row="7" HorizontalAlignment="Left" Content="Ort" />
+                       <Label Classes="form" Grid.Column="0" Grid.Row="8" HorizontalAlignment="Left" Content="AdressTyp" />
+
+
+
+
+                       <Label Classes="form" Grid.Column="1" Grid.Row="0" HorizontalAlignment="Left" Content="{Binding Id}" />
+                       <Label Classes="form" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" Content="{Binding FirstName}" />
+                       <Label Classes="form" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" Content="{Binding LastName}" />
+                       <Label Classes="form" Grid.Column="1" Grid.Row="3" HorizontalAlignment="Left" Content="{Binding Email}" />
+                       <Label Classes="form" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Left" Content="{Binding Phone}" />
+                       <Label Classes="form" Grid.Column="1" Grid.Row="5" HorizontalAlignment="Left" Content="{Binding Address}" />
+                       <Label Classes="form" Grid.Column="1" Grid.Row="6" HorizontalAlignment="Left" Content="{Binding PostalCode}" />
+                       <Label Classes="form" Grid.Column="1" Grid.Row="7" HorizontalAlignment="Left" Content="{Binding City}" />
+                       <Label Classes="form" Grid.Column="1" Grid.Row="8" HorizontalAlignment="Left" Content="{Binding AddressTypeName}" />
+              
+
+            </Grid>
+              <Button Classes="form" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToCustomersCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe08a;" />
+              <Label Content="Tillbaka" />
+            </StackPanel>
+          </Button>
+      </StackPanel>
+</UserControl>
