@@ -13,7 +13,8 @@ public class MappingProfiles : Profile
         CreateMap<Customer, CustomersListDto>()
             .ForMember(dest => dest.Address, m => m.MapFrom(src => src.Addresses.First().AddressLine))
             .ForMember(dest => dest.PostalCode, m => m.MapFrom(src => src.Addresses.First().PostalCode.Code))
-            .ForMember(dest => dest.City, m => m.MapFrom(src => src.Addresses.First().PostalCode.City.Name));
+            .ForMember(dest => dest.City, m => m.MapFrom(src => src.Addresses.First().PostalCode.City.Name))
+            .ForMember(dest => dest.Phone, m => m.MapFrom(src => src.Phone ?? "Saknas"));
 
     }
 }
